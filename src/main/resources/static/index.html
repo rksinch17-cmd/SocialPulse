@@ -1,0 +1,1686 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Pulse</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f4f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f7f8fc;
+      --surface-hover: #eef1f7;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --border-strong: #cbd5e1;
+      --accent: #e11d48;
+      --accent-soft: #fff1f2;
+      --accent-border: #fecdd3;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --success-border: #a7f3d0;
+      --error-bg: #fef2f2;
+      --error-text: #991b1b;
+      --error-border: #fecaca;
+      --shadow-sm: 0 2px 6px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 10px 28px rgba(17, 24, 39, 0.06);
+      --shadow-lg: 0 20px 42px rgba(79, 70, 229, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .aurora-bg {
+      position: fixed;
+      inset: -15%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(79, 70, 229, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 28%, rgba(225, 29, 72, 0.13), transparent 40%),
+        radial-gradient(circle at 52% 82%, rgba(14, 165, 233, 0.14), transparent 46%),
+        radial-gradient(circle at 75% 75%, rgba(168, 85, 247, 0.12), transparent 42%);
+      filter: blur(28px);
+      animation: auroraShift 18s ease-in-out infinite alternate;
+    }
+
+    .topbar,
+    .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.9);
+      transition: box-shadow 0.25s ease;
+    }
+
+    .topbar-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0.75rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .logo-wrap {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+    }
+
+    .logo-halo {
+      position: absolute;
+      inset: -3px;
+      border-radius: 14px;
+      background: conic-gradient(from 0deg, #4f46e5, #e11d48, #f59e0b, #8b5cf6, #4f46e5);
+      opacity: 0.75;
+      filter: blur(5px);
+      animation: logoSpin 6s linear infinite;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .brand:hover .logo-halo {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    .logo-badge {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4f46e5 0%, #9333ea 52%, #e11d48 100%);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .brand:hover .logo-badge {
+      transform: translateY(-1px) scale(1.06) rotate(-4deg);
+      box-shadow: 0 10px 22px rgba(225, 29, 72, 0.32);
+    }
+
+    .pulse-svg {
+      width: 22px;
+      height: 22px;
+      overflow: visible;
+    }
+
+    .pulse-path {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 64;
+      stroke-dashoffset: 0;
+      animation: pulseDraw 2.2s ease-in-out infinite;
+    }
+
+    .brand-text {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.42rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      background: linear-gradient(120deg, #111827 0%, #4f46e5 38%, #e11d48 72%, #4f46e5 100%);
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: wordGradient 6s ease-in-out infinite;
+      transition: transform 0.25s ease, letter-spacing 0.25s ease;
+    }
+
+    .brand:hover .brand-text {
+      letter-spacing: -0.02em;
+      transform: translateX(1px);
+    }
+
+    .active-user-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 0.34rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .active-user-box:hover {
+      border-color: var(--primary-border);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.1);
+    }
+
+    .active-user-box input {
+      width: 64px;
+      padding: 0.24rem 0.45rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      border-radius: 7px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 1.45rem auto 4rem;
+      padding: 0 1.1rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.3rem 1.35rem;
+      margin-bottom: 1.15rem;
+      box-shadow: var(--shadow-md);
+      animation: riseFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(79, 70, 229, 0.28);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-title {
+      margin: 0 0 0.9rem;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-title::before {
+      content: "";
+      width: 4px;
+      height: 17px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--primary), var(--accent));
+      transition: transform 0.25s ease, height 0.25s ease;
+    }
+
+    .card:hover .card-title::before {
+      height: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.65fr;
+      gap: 0.65rem;
+    }
+
+    @media (max-width: 620px) {
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.68rem 0.84rem;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface-subtle);
+      border: 1px solid #e2e5ec;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #9ca3af;
+    }
+
+    input:focus,
+    textarea:focus {
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14);
+    }
+
+    textarea {
+      margin-top: 0.65rem;
+      resize: vertical;
+      min-height: 78px;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      border: none;
+      border-radius: 11px;
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+    }
+
+    button:active {
+      transform: scale(0.965);
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 0.78rem;
+      padding: 0.74rem 1.05rem;
+      font-size: 0.93rem;
+      background: linear-gradient(135deg, var(--primary), #6366f1, #8b5cf6);
+      background-size: 200% 200%;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+    }
+
+    .btn-primary:hover {
+      background-position: 100% 50%;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(79, 70, 229, 0.34);
+    }
+
+    .btn-primary:hover::after {
+      left: 140%;
+    }
+
+    .btn-soft {
+      padding: 0.45rem 0.8rem;
+      font-size: 0.82rem;
+      background: var(--surface-subtle);
+      color: var(--text);
+      border: 1px solid #e2e5ec;
+    }
+
+    .btn-soft:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-danger {
+      padding: 0.45rem 0.76rem;
+      font-size: 0.82rem;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      transform: translateY(-1px);
+    }
+
+    .status-msg {
+      margin: 0.72rem 0 0;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.54rem 0.8rem;
+      border-radius: 11px;
+      display: none;
+      animation: popIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .status-msg.error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-text);
+      border: 1px solid var(--error-border);
+    }
+
+    .feed-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin: 1.5rem 0 0.95rem;
+      flex-wrap: wrap;
+      animation: riseFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .feed-toolbar h2 {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.16rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 220px;
+      max-width: 310px;
+    }
+
+    .search-wrap input {
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .post-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      margin-bottom: 1.3rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      animation: riseFade 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--stagger, 0) * 70ms);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .post-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(79, 70, 229, 0.34);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.92rem 1.2rem;
+      border-bottom: 1px solid #f1f3f5;
+      background: linear-gradient(180deg, #ffffff 0%, #fafbfe 100%);
+    }
+
+    .author-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .post-manage {
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4f46e5 0%, #9333ea 55%, #e11d48 100%);
+      color: #fff;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.24);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+    }
+
+    .post-card:hover .avatar {
+      transform: scale(1.07) rotate(-3deg);
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.25);
+    }
+
+    .author-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .post-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 0.05rem;
+    }
+
+.post-media {
+    max-width: 100%;
+    max-height: 380px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    background: var(--surface-subtle);
+    border-bottom: 1px solid var(--border);
+}
+
+    .post-card:hover .post-media {
+      transform: scale(1.015);
+    }
+
+    .post-body {
+      padding: 1rem 1.2rem 0.68rem;
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+    }
+
+    .post-caption {
+      margin: 0;
+      font-size: 0.97rem;
+      color: #1f2937;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .edit-box {
+      margin-top: 0.25rem;
+      padding: 0.78rem;
+      border-radius: 13px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--primary-border);
+      animation: popIn 0.2s ease both;
+    }
+
+    .edit-box textarea {
+      margin-top: 0;
+      background: var(--surface);
+    }
+
+    .edit-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+    }
+
+    .post-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.74rem 1.2rem;
+      border-top: 1px solid #f1f3f5;
+      background: #fcfcfd;
+    }
+
+    .actions-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.5rem 0.88rem;
+      font-size: 0.85rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid #e2e5ec;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .action-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .action-btn.liked {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+      animation: bounceBeat 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .action-btn.saved {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+      animation: bounceBeat 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .comments-section {
+      background: var(--surface-subtle);
+      border-top: 1px solid #e5e7eb;
+      padding: 0.95rem 1.2rem 1.05rem;
+      display: none;
+    }
+
+    .comments-section.open {
+      display: block;
+      animation: popIn 0.25s ease both;
+    }
+
+    /* Users who liked a post */
+    .likes-section {
+      display: none;
+      padding: 0.95rem 1.2rem 1.05rem;
+      background: var(--surface-subtle);
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .likes-section.open {
+      display: block;
+      animation: popIn 0.25s ease both;
+    }
+
+    .likes-heading {
+      margin: 0 0 0.7rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .likes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .like-user {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.58rem 0.72rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .like-avatar {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 700;
+      background: linear-gradient(135deg, #4f46e5, #e11d48);
+    }
+
+    .like-user-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .comment-item {
+      font-size: 0.86rem;
+      background: var(--surface);
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 0.58rem 0.78rem;
+      box-shadow: var(--shadow-sm);
+      animation: popIn 0.22s ease both;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .comment-item:hover {
+      transform: translateX(3px);
+      border-color: var(--primary-border);
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .comment-form input {
+      padding: 0.54rem 0.74rem;
+      font-size: 0.86rem;
+      background: var(--surface);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 2.6rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    @keyframes auroraShift {
+      0% { transform: translate3d(-2%, -2%, 0) scale(1); }
+      50% { transform: translate3d(2%, 1.5%, 0) scale(1.04); }
+      100% { transform: translate3d(-1%, 3%, 0) scale(1.02); }
+    }
+
+    @keyframes logoSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseDraw {
+      0% { stroke-dashoffset: 64; opacity: 0.55; }
+      45% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -64; opacity: 0.55; }
+    }
+
+    @keyframes wordGradient {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes riseFade {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes bounceBeat {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .post-header {
+        align-items: flex-start;
+      }
+
+      .post-manage {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .post-actions {
+        gap: 0.5rem;
+        align-items: flex-start;
+      }
+
+      .actions-left {
+        gap: 0.35rem;
+      }
+
+      .action-btn {
+        padding: 0.45rem 0.6rem;
+        font-size: 0.78rem;
+      }
+
+      .comment-form {
+        flex-wrap: wrap;
+      }
+    }
+
+    /* PROFILE SLIDING PANEL */
+.profile-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.35);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.profile-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.profile-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300px;
+    max-width: 85%;
+    height: 100vh;
+    background: white;
+    z-index: 1000;
+    padding: 24px;
+    box-sizing: border-box;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: 5px 0 25px rgba(0,0,0,0.12);
+}
+
+.profile-panel.active {
+    transform: translateX(0);
+}
+
+.profile-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.profile-panel-header button {
+    border: none;
+    background: #f1f2f8;
+    padding: 9px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.profile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-menu button {
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #f5f5fb;
+    text-align: left;
+    font-size: 16px;
+    cursor: pointer;
+}
+  </style>
+</head>
+
+<body>
+  <div class="aurora-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Back to top">
+        <div class="logo-wrap" aria-hidden="true">
+          <div class="logo-halo"></div>
+          <div class="logo-badge">
+            <svg class="pulse-svg" viewBox="0 0 24 24">
+              <polyline class="pulse-path" points="2,13 7,13 10,6 14,19 17,12 22,12" />
+            </svg>
+          </div>
+        </div>
+        <span class="brand-text">Social Pulse</span>
+      </div>
+
+      <div class="active-user-box">
+    <span id="loggedInUsername">Welcome!</span>
+
+    <button type="button" class="btn-soft" onclick="openProfilePanel()">
+        Profile
+    </button>
+
+    <button type="button" onclick="logout()">Logout</button>
+</div>
+      </div>
+  </header>
+
+<!-- PROFILE OVERLAY -->
+<div id="profileOverlay" class="profile-overlay"
+     onclick="closeProfilePanel()"></div>
+
+<!-- PROFILE SIDEBAR -->
+<aside id="profilePanel" class="profile-panel">
+    <div class="profile-panel-header">
+        <h2>My Profile</h2>
+        <button type="button" onclick="closeProfilePanel()">✕</button>
+    </div>
+
+    <div class="profile-menu">
+        <button type="button" onclick="showAllPosts(); closeProfilePanel()">
+            🏠 Home
+        </button>
+
+        <button type="button" onclick="showSavedPosts()">
+            🔖 Saved Posts
+        </button>
+
+        <button type="button" onclick="showMyProfile()">
+            👤 My Profile
+        </button>
+    </div>
+</aside>
+
+  <main class="container">
+
+   
+
+    <div class="feed-toolbar">
+      <h2>Explore Feed</h2>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Search caption or @user..." oninput="renderFeed()" />
+      </div>
+    </div>
+
+    <div id="feed"></div>
+  </main>
+
+  <script>
+    const LIKED_STORAGE_KEY = 'socialPulseLikedPostsByUser';
+    const savedPostIds = new Set();
+    let feedMode = 'all';
+
+    let allPosts = [];
+
+    const commentsByPost = {};
+    const openComments = new Set();
+
+    const likesByPost = {};
+    const openLikes = new Set();
+
+    let editingPostId = null;
+
+   let currentUser = null;
+
+function getActiveUserId() {
+  return currentUser ? currentUser.id : null;
+}
+
+async function loadCurrentUser() {
+  const response = await fetch('/api/users/me', {
+    credentials: 'include'
+  });
+
+  if (!response.ok) {
+    window.location.href = '/login.html';
+    return false;
+  }
+
+  currentUser = await response.json();
+  return true;
+}
+
+    function readJsonMap(key) {
+      try {
+        return JSON.parse(localStorage.getItem(key) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function writeJsonMap(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function isLikedByActiveUser(postId) {
+      const userId = String(getActiveUserId());
+      const map = readJsonMap(LIKED_STORAGE_KEY);
+      return Array.isArray(map[userId]) && map[userId].includes(postId);
+    }
+
+    function setLikedForActiveUser(postId, liked) {
+      const userId = String(getActiveUserId());
+      const map = readJsonMap(LIKED_STORAGE_KEY);
+      const current = new Set(Array.isArray(map[userId]) ? map[userId] : []);
+
+      if (liked) {
+        current.add(postId);
+      } else {
+        current.delete(postId);
+      }
+
+      map[userId] = Array.from(current);
+      writeJsonMap(LIKED_STORAGE_KEY, map);
+    }
+
+    function isSavedByActiveUser(postId) {
+      return savedPostIds.has(Number(postId));
+    }
+
+    async function loadSavedPostIds() {
+      const response = await fetch('/api/users/me/saved-posts', { credentials: 'include' });
+      if (!response.ok) throw new Error('Could not load saved posts');
+      const posts = await response.json();
+      savedPostIds.clear();
+      posts.forEach(post => savedPostIds.add(Number(post.id)));
+    }
+
+    async function toggleSavePost(postId) {
+      const wasSaved = savedPostIds.has(Number(postId));
+      try {
+        const response = await fetch(`/api/posts/${postId}/save`, {
+          method: wasSaved ? 'DELETE' : 'POST', credentials: 'include'
+        });
+        if (!response.ok) throw new Error(await response.text());
+        if (wasSaved) savedPostIds.delete(Number(postId));
+        else savedPostIds.add(Number(postId));
+        renderFeed();
+      } catch (error) {
+        alert(error.message || 'Unable to update saved post.');
+      }
+    }
+
+    function showSavedPosts() {
+      feedMode = 'saved';
+      closeProfilePanel();
+      document.querySelector('.feed-toolbar h2').textContent = 'Saved Posts';
+      renderFeed();
+    }
+
+    function showAllPosts() {
+      feedMode = 'all';
+      document.querySelector('.feed-toolbar h2').textContent = 'Explore Feed';
+      renderFeed();
+    }
+
+    function showStatus(elementId, message, isError = false) {
+      const el = document.getElementById(elementId);
+      el.textContent = message;
+      el.className = `status-msg ${isError ? 'error' : 'success'}`;
+    }
+
+    function formatTime(isoString) {
+      if (!isoString) return '';
+
+      const date = new Date(isoString);
+
+      return Number.isNaN(date.getTime())
+        ? ''
+        : date.toLocaleString();
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text ?? '';
+      return div.innerHTML;
+    }
+
+    function extractImageUrl(rawContent, explicitImageUrl) {
+      if (explicitImageUrl && /^https?:\/\//i.test(explicitImageUrl.trim())) {
+        return explicitImageUrl.trim();
+      }
+
+      const match = (rawContent || '').match(/https?:\/\/[^\s<>"']+/i);
+
+      return match ? match[0] : '';
+    }
+
+    function stripUrlFromCaption(rawContent, url) {
+      if (!url) return rawContent || '';
+
+      const idx = (rawContent || '').indexOf(url);
+
+      if (idx === -1) return rawContent || '';
+
+      const before = rawContent.slice(0, idx);
+      const after = rawContent.slice(idx + url.length);
+
+      return `${before}${after}`.replace(/\s{2,}/g, ' ').trim();
+    }
+
+    async function registerUser() {
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      const res = await fetch('/api/users/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, email, password })
+      });
+
+      const data = await res.json().catch(() => null);
+
+      if (res.ok && data) {
+        showStatus(
+          'userStatus',
+          `Registered user #${data.id} (${data.username})`,
+          false
+        );
+
+        renderFeed();
+      } else {
+        showStatus(
+          'userStatus',
+          data?.message || 'Registration failed',
+          true
+        );
+      }
+    }
+
+   
+async function createPost() {
+    const imageUrl = document.getElementById('postImageUrl').value.trim();
+    const caption = document.getElementById('postContent').value.trim();
+
+    if (!caption) {
+        showStatus('postStatus', 'Please enter a caption.', true);
+        return;
+    }
+
+    const content = imageUrl ? `${caption}\n${imageUrl}` : caption;
+
+    try {
+        const res = await fetch('/api/posts', {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ content })
+        });
+
+        if (res.ok) {
+            document.getElementById('postContent').value = '';
+            document.getElementById('postImageUrl').value = '';
+
+            showStatus('postStatus', 'Post shared to feed!', false);
+            loadPosts();
+        } else {
+            const errText = await res.text();
+            showStatus('postStatus', errText || 'Could not publish post.', true);
+        }
+    } catch (error) {
+        showStatus('postStatus', 'Unable to connect to the server.', true);
+    }
+}
+
+
+    async function saveEditPost(postId) {
+    const textarea = document.getElementById(`edit-input-${postId}`);
+    const updatedContent = textarea ? textarea.value.trim() : '';
+
+    if (!updatedContent) return;
+
+    const res = await fetch(`/api/posts/${postId}`, {
+        method: 'PUT',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            content: updatedContent
+        })
+    });
+
+    if (res.ok) {
+        editingPostId = null;
+        await loadPosts();
+    } else {
+        alert('Unable to update post.');
+    }
+}
+
+    async function deletePost(postId) {
+    const res = await fetch(`/api/posts/${postId}`, {
+        method: 'DELETE',
+        credentials: 'include'
+    });
+
+    if (res.ok) {
+        if (editingPostId === postId) {
+            editingPostId = null;
+        }
+
+        delete commentsByPost[postId];
+        delete likesByPost[postId];
+        openLikes.delete(postId);
+        openComments.delete(postId);
+
+        await loadPosts();
+    } else {
+        alert('Unable to delete post. You may not have permission.');
+    }
+}
+
+   
+async function toggleLike(postId) {
+    try {
+        const response = await fetch(`/api/posts/${postId}/like`, {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.status === 401 || response.status === 403) {
+            alert('Your session has expired. Please log in again.');
+            window.location.href = '/login.html';
+            return;
+        }
+
+        if (!response.ok) {
+            const message = await response.text();
+            console.error(
+                'Like request failed:',
+                response.status,
+                message
+            );
+
+            alert(`Unable to update like (HTTP ${response.status}). ${message}`);
+            return;
+        }
+
+        const result = await response.json();
+
+        if (typeof result.liked !== 'boolean') {
+            console.error('Unexpected like response:', result);
+            alert('Unexpected response from the server.');
+            return;
+        }
+
+        // Update the current user's like state.
+        setLikedForActiveUser(Number(postId), result.liked);
+
+        // Reload the posts and like information from the database.
+        delete likesByPost[postId];
+
+        await loadPosts();
+
+        // Refresh the list of people who liked this post if it is open.
+        if (openLikes.has(postId)) {
+            await fetchLikesForPost(postId);
+            renderFeed();
+        }
+
+    } catch (error) {
+        console.error('Like/Unlike error:', error);
+        alert('Unable to connect to the server. Please try again.');
+    }
+}
+
+
+    // Fetch the actual users who liked a post from the backend
+    async function fetchLikesForPost(postId) {
+      try {
+        const res = await fetch(`/api/posts/${postId}/likes`);
+
+        if (!res.ok) {
+          throw new Error(`Could not load likes (HTTP ${res.status})`);
+        }
+
+        const data = await res.json();
+
+        likesByPost[postId] = Array.isArray(data) ? data : [];
+      } catch (error) {
+        console.error(
+          `Error loading users who liked post ${postId}:`,
+          error
+        );
+
+        likesByPost[postId] = [];
+      }
+    }
+
+    // Open or close the list of users who liked a post
+    async function toggleLikesPanel(postId) {
+      if (openLikes.has(postId)) {
+        openLikes.delete(postId);
+        renderFeed();
+        return;
+      }
+
+      openLikes.add(postId);
+      renderFeed();
+
+      await fetchLikesForPost(postId);
+
+      renderFeed();
+    }
+
+    async function fetchCommentsForPost(postId) {
+      const res = await fetch(`/api/posts/${postId}/comments`);
+
+      if (res.ok) {
+        commentsByPost[postId] = await res.json();
+      } else {
+        commentsByPost[postId] = commentsByPost[postId] || [];
+      }
+    }
+
+    async function toggleCommentsPanel(postId) {
+      if (openComments.has(postId)) {
+        openComments.delete(postId);
+        renderFeed();
+        return;
+      }
+
+      openComments.add(postId);
+
+      await fetchCommentsForPost(postId);
+
+      renderFeed();
+    }
+
+    
+async function submitComment(event, postId) {
+    event.preventDefault();
+
+    const input = document.getElementById(`comment-input-${postId}`);
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    try {
+        const res = await fetch(`/api/posts/${postId}/comments`, {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                content: text
+            })
+        });
+
+        if (res.ok) {
+            input.value = '';
+            openComments.add(postId);
+
+            await fetchCommentsForPost(postId);
+            renderFeed();
+        } else {
+            const errorText = await res.text();
+            alert(errorText || 'Could not add comment.');
+        }
+    } catch (error) {
+        alert('Unable to connect to the server.');
+    }
+}
+
+
+    function syncAndRefresh() {
+      renderFeed();
+    }
+
+    function renderFeed() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const feed = document.getElementById('feed');
+
+      const filtered = allPosts.filter(p => {
+        if (feedMode === 'saved' && !isSavedByActiveUser(p.id)) return false;
+        if (!query) return true;
+
+        const content = (p.content || '').toLowerCase();
+        const username = (p.user?.username || '').toLowerCase();
+
+        return content.includes(query) || username.includes(query);
+      });
+
+      if (!filtered.length) {
+        feed.innerHTML = '<div class="card empty-state">No matching posts found.</div>';
+        return;
+      }
+
+      feed.innerHTML = filtered.map((p, index) => {
+        const likeCount = p.likes ?? 0;
+        const liked = isLikedByActiveUser(p.id);
+        const saved = isSavedByActiveUser(p.id);
+
+        const username = p.user?.username ?? 'unknown';
+        const initial = escapeHtml(username.charAt(0).toUpperCase() || 'U');
+        const safeUsername = escapeHtml(username);
+        const userId = p.user?.id ?? '';
+        const isOwner = currentUser &&
+        Number(p.user?.id) === Number(currentUser.id);
+
+        const timeText = formatTime(p.createdAt);
+        const imageUrl = extractImageUrl(p.content, '');
+        const cleanCaption = stripUrlFromCaption(p.content, imageUrl);
+        const displayCaption = cleanCaption || (imageUrl ? 'Shared a link' : '');
+
+        const comments = Array.isArray(commentsByPost[p.id])
+          ? commentsByPost[p.id]
+          : [];
+
+        const likers = Array.isArray(likesByPost[p.id])
+          ? likesByPost[p.id]
+          : [];
+
+        const isCommentsOpen = openComments.has(p.id);
+        const isLikesOpen = openLikes.has(p.id);
+        const isEditing = isOwner && editingPostId === p.id;
+        const staggerIndex = Math.min(index, 8);
+
+        return `
+          <article class="post-card" style="--stagger: ${staggerIndex};">
+
+            <div class="post-header">
+              <div class="author-row">
+                <div class="avatar">${initial}</div>
+
+                <div>
+                  <div class="author-name">${safeUsername}</div>
+
+                  <div class="post-sub">
+                    ${timeText ? ` · ${escapeHtml(timeText)}` : ''}
+                  </div>
+                </div>
+              </div>
+
+           
+         </div>
+
+            ${
+              imageUrl
+                ? `
+                  <img
+                    class="post-media"
+                    src="${escapeHtml(imageUrl)}"
+                    alt="Post attachment"
+                    loading="lazy"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                  />
+
+                  <div class="post-body" style="display:none; padding-top: 0.5rem;">
+                    <a
+                      href="${escapeHtml(imageUrl)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style="font-size:0.86rem; color:#4f46e5; word-break:break-all;"
+                    >
+                      ${escapeHtml(imageUrl)}
+                    </a>
+                  </div>
+                `
+                : ''
+            }
+
+            <div class="post-body">
+              ${
+                isEditing
+                  ? `
+                    <div class="edit-box">
+                      <textarea id="edit-input-${p.id}" rows="3">${escapeHtml(p.content || '')}</textarea>
+
+                      <div class="edit-actions">
+                        <button class="btn-soft" onclick="saveEditPost(${p.id})">
+                          Save Changes
+                        </button>
+
+                        <button class="btn-soft" onclick="cancelEditPost()">
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  `
+                  : `<p class="post-caption">${escapeHtml(displayCaption)}</p>`
+              }
+            </div>
+
+            <div class="post-actions">
+              <div class="actions-left">
+
+                <button
+                  class="action-btn ${liked ? 'liked' : ''}"
+                  onclick="toggleLike(${p.id})"
+                >
+                  <span>${liked ? '♥ Liked' : '♡ Like'}</span>
+                  <strong>${likeCount}</strong>
+                </button>
+
+                <button
+                  class="action-btn"
+                  onclick="toggleCommentsPanel(${p.id})"
+                >
+                  <span>Comments</span>
+                  <strong>${comments.length}</strong>
+                </button>
+
+                <button
+                  class="action-btn"
+                  onclick="toggleLikesPanel(${p.id})"
+                  aria-expanded="${isLikesOpen}"
+                >
+                  <span>${isLikesOpen ? 'Hide likes' : 'Who liked?'}</span>
+                  <strong>${likeCount}</strong>
+                </button>
+
+              </div>
+
+              <button
+                class="action-btn ${saved ? 'saved' : ''}"
+                onclick="toggleSavePost(${p.id})"
+              >
+                <span>${saved ? 'Saved' : 'Save'}</span>
+              </button>
+            </div>
+
+            <!-- WHO LIKED THIS POST PANEL -->
+            <div class="likes-section ${isLikesOpen ? 'open' : ''}">
+
+             
+<div class="likes-heading">
+    People who liked this post
+</div>
+
+<div class="likes-list">
+    ${
+        !isLikesOpen
+            ? ''
+            : !Object.prototype.hasOwnProperty.call(likesByPost, p.id)
+                ? '<div class="post-sub">Loading likes...</div>'
+                : likers.length
+                    ? likers.map(user => {
+                        const likerName = user.username || 'Unknown user';
+                        const likerInitial = escapeHtml(
+                            likerName.charAt(0).toUpperCase() || 'U'
+                        );
+
+                        return `
+                            <div class="like-user">
+                                <div class="like-avatar">
+                                    ${likerInitial}
+                                </div>
+
+                                <div>
+                                    <div class="like-user-name">
+                                        ${escapeHtml(likerName)}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')
+                    : '<div class="post-sub">No one has liked this post yet.</div>'
+    }
+</div>
+</div>
+
+
+            <!-- COMMENTS PANEL -->
+            <div class="comments-section ${isCommentsOpen ? 'open' : ''}">
+
+              <div class="comment-list">
+                ${
+                  comments.length
+                    ? comments.map(c => {
+                       const cAuthor = c.user?.username || 'User';
+
+                        const cTime = formatTime(c.createdAt);
+
+                        return `
+                          <div class="comment-item">
+                            <strong>${escapeHtml(cAuthor)}</strong>:
+                            ${escapeHtml(c.content)}
+
+                            ${cTime
+                              ? `<span class="post-sub"> · ${escapeHtml(cTime)}</span>`
+                              : ''
+                            }
+                          </div>
+                        `;
+                      }).join('')
+                    : '<div class="post-sub">No comments yet. Be the first to reply.</div>'
+                }
+              </div>
+
+              <form
+                class="comment-form"
+                onsubmit="submitComment(event, ${p.id})"
+              >
+                <input
+                  id="comment-input-${p.id}"
+                  placeholder="Write a comment..."
+                />
+
+                <button type="submit" class="btn-soft">
+                  Post
+                </button>
+              </form>
+
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function loadPosts() {
+      try {
+        const res = await fetch('/api/posts');
+
+        if (!res.ok) {
+          throw new Error(`Could not load posts (HTTP ${res.status})`);
+        }
+
+        allPosts = await res.json();
+
+        await Promise.all(
+          allPosts.map(p => fetchCommentsForPost(p.id))
+        );
+
+        renderFeed();
+      } catch (error) {
+        console.error('Error loading posts:', error);
+
+        document.getElementById('feed').innerHTML =
+          '<div class="card empty-state">Could not load posts. Please check whether the backend is running.</div>';
+      }
+    }
+
+    async function logout() {
+    try {
+        const response = await fetch('/api/users/logout', {
+            method: 'POST',
+            credentials: 'include'
+        });
+
+        if (response.ok) {
+            currentUser = null;
+            window.location.href = '/login.html';
+        } else {
+            alert('Logout failed. Please try again.');
+        }
+    } catch (error) {
+        console.error('Logout error:', error);
+        alert('Unable to connect to the server.');
+    }
+} 
+
+function openProfilePanel() {
+    document.getElementById('profilePanel').classList.add('active');
+    document.getElementById('profileOverlay').classList.add('active');
+}
+
+function closeProfilePanel() {
+    document.getElementById('profilePanel').classList.remove('active');
+    document.getElementById('profileOverlay').classList.remove('active');
+}
+
+function showMyProfile() {
+    window.location.href = '/profile.html';
+}
+
+    async function initializeHomePage() {
+    const authenticated = await loadCurrentUser();
+
+    if (!authenticated) {
+        return;
+    }
+
+    const usernameElement = document.getElementById('loggedInUsername');
+
+    if (usernameElement) {
+        usernameElement.textContent = `Welcome, ${currentUser.username}!`;
+    }
+
+    try { await loadSavedPostIds(); } catch (error) { console.error(error); }
+    await loadPosts();
+}
+
+initializeHomePage();
+  </script>
+</body>
+</html>

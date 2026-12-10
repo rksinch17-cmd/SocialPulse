@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Social Pulse</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #f0effb;
+            color: #171827;
+        }
+
+        /* HEADER - MATCHING HOMEPAGE */
+
+        header {
+            background: rgba(255,255,255,.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid #e5e7eb;
+            padding: 13px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: fit-content;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg,#4f46e5,#9333ea,#e11d48);
+            box-shadow: 0 6px 16px rgba(79,70,229,.3);
+            display: grid;
+            place-items: center;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(120deg,#111827,#4f46e5,#e11d48);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: 1px solid #e4e4ed;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        button:hover {
+            background: #f5f3ff;
+            border-color: #c4b5fd;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.06);
+        }
+
+        .profile-top {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .profile-avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,#603bea,#e12c91);
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 42px;
+            font-weight: 700;
+        }
+
+        .profile-info h2 {
+            margin: 0 0 10px;
+        }
+
+        .profile-info p {
+            color: #777;
+        }
+
+        .stats {
+            display: flex;
+            gap: 45px;
+            margin: 30px 0;
+        }
+
+        .stats div {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .stats strong {
+            font-size: 20px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+     .gallery-item {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+        .gallery-item img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+.gallery-caption {
+    padding: 10px;
+    margin: 0;
+    font-size: 14px;
+    color: #333;
+    overflow-wrap: anywhere;
+}
+
+
+/* NEW POST CARD */
+
+.new-post-card {
+    background: #fafaff;
+    border: 1px solid #eceaf7;
+    border-radius: 18px;
+    padding: 25px;
+    margin: 30px 0;
+}
+
+.new-post-title {
+    margin: 0 0 20px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.new-post-card input,
+.new-post-card textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #e2e2ed;
+    border-radius: 12px;
+    background: white;
+    font-family: inherit;
+    font-size: 14px;
+    margin-bottom: 14px;
+    outline: none;
+}
+
+.new-post-card input:focus,
+.new-post-card textarea:focus {
+    border-color: #8b5cf6;
+}
+
+.new-post-card textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.share-post-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #4f46e5, #9333ea);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.share-post-btn:hover {
+    opacity: 0.92;
+    background: linear-gradient(120deg, #4338ca, #7e22ce);
+}
+
+.status-msg {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+@media(max-width: 600px) {
+    .new-post-card {
+        padding: 17px;
+        margin: 22px 0;
+    }
+}
+
+        @media (max-width: 600px) {
+    header {
+        padding: 12px 4%;
+    }
+
+    .brand-text {
+        font-size: 22px;
+    }
+
+    .logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    .container {
+        margin: 20px auto;
+        padding: 0 10px;
+    }
+
+    .profile-card {
+        padding: 20px;
+        min-height: calc(100vh - 130px);
+    }
+
+    .profile-top {
+        gap: 15px;
+    }
+
+    .profile-avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 32px;
+    }
+
+    .stats {
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .gallery-item {
+        aspect-ratio: 1;
+        border-radius: 8px;
+    }
+    .gallery-item .gallery-actions {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 5px;
+    gap: 10px;
+}
+
+.gallery-item .gallery-actions button {
+    display: inline-block;
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+}
+.profile-post-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+}
+
+.profile-post-actions button {
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+}
+
+/* Edit Post Modal */
+.edit-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(20, 15, 40, 0.55);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.edit-modal.active {
+    display: flex;
+}
+
+.edit-modal-content {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.edit-modal-content h2 {
+    margin: 0 0 22px;
+    color: #29213f;
+}
+
+.edit-modal-content label {
+    display: block;
+    margin: 14px 0 7px;
+    font-weight: 600;
+}
+
+.edit-modal-content textarea,
+.edit-modal-content input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.edit-modal-content textarea {
+    resize: vertical;
+}
+
+.edit-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.edit-modal-actions button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.save-edit-btn {
+    background: linear-gradient(90deg, #5145e5, #922be8);
+    color: white;
+}
+
+.cancel-edit-btn {
+    background: #f1edf5;
+    color: #44334f;
+}
+
+.delete-modal-content h2 {
+    color: #dc2626;
+}
+
+.delete-modal-content p {
+    color: #666;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+.confirm-delete-btn {
+    background: #dc2626;
+    color: white;
+}
+
+.confirm-delete-btn:hover {
+    background: #b91c1c;
+}
+/* Fix post captions and action buttons on mobile */
+@media (max-width: 600px) {
+    .gallery-item {
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: visible !important;
+    }
+
+    .gallery-caption {
+        display: block !important;
+        padding: 10px !important;
+        overflow-wrap: anywhere;
+    }
+
+    .gallery-actions {
+        display: flex !important;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .gallery-actions button {
+        display: inline-block !important;
+        padding: 10px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+}
+/* Inline Post Editor */
+.inline-post-editor {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #faf9ff;
+    border-top: 1px solid #eee;
+}
+
+.edit-post-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: white;
+    color: #222;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+}
+
+.edit-post-input:focus {
+    border-color: #7041e8;
+    box-shadow: 0 0 0 3px rgba(112, 65, 232, 0.1);
+}
+
+textarea.edit-post-input {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.gallery-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+}
+
+.gallery-actions button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #eee9ff;
+    color: #5835c7;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gallery-actions button:hover {
+    background: #ded4ff;
+}
+
+@media (max-width: 600px) {
+    .inline-post-editor {
+        padding: 10px;
+    }
+
+    .edit-post-input {
+        font-size: 14px;
+    }
+
+    .gallery-actions button {
+        flex: 1;
+    }
+}
+            .account-delete-trigger { margin-left: 8px; color: #b91c1c; border-color: #fecaca; }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <div class="logo">
+            <svg width="25" height="25" viewBox="0 0 24 24"
+                 fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 15H8L11 8L14 16L17 11H20"
+                      stroke="white"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+        </div>
+
+        <span class="brand-text">Social Pulse</span>
+    </div>
+
+    <button onclick="location.href='/index.html'">← Home</button>
+</header>
+
+<main class="container">
+    <section class="profile-card">
+
+        <div class="profile-top">
+            <div class="profile-avatar" id="profileAvatar">U</div>
+
+            <div class="profile-info">
+                <h2 id="profileUsername">Loading...</h2>
+                <p id="profileBio">Welcome to my profile!</p>
+                <button onclick="editProfile()">Edit Profile</button>
+                <button type="button" class="account-delete-trigger" onclick="openDeleteAccountModal()">Delete Account</button>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div>
+                <strong id="postCount">0</strong>
+                <span>Posts</span>
+            </div>
+
+            <div>
+                <strong>0</strong>
+                <span>Followers</span>
+            </div>
+
+            <div>
+                <strong>0</strong>
+                <span>Following</span>
+            </div>
+        </div>
+
+<!-- NEW POST SECTION -->
+
+<section class="new-post-card">
+    <h3 class="new-post-title">New Post</h3>
+
+    <input
+        id="postImageUrl"
+        type="url"
+        placeholder="Photo or Link URL (optional)"
+    />
+
+    <textarea
+        id="postContent"
+        rows="4"
+        placeholder="What's on your mind?"
+    ></textarea>
+
+    <button class="share-post-btn" onclick="createPost()">
+        Share Post
+    </button>
+
+    <p id="postStatus" class="status-msg"></p>
+</section>
+
+
+
+        <h3>My Posts</h3>
+        <div class="gallery" id="myPostsGallery"></div>
+
+    </section>
+</main>
+
+<script src="/js/profile.js"></script>
+
+
+<div id="editProfileModal" class="edit-modal">
+    <div class="edit-modal-content">
+        <h2>Edit Profile</h2>
+        <label for="editProfileUsername">Username</label>
+        <input id="editProfileUsername" type="text" maxlength="50" placeholder="Username">
+        <label for="editProfileBio">Bio</label>
+        <textarea id="editProfileBio" rows="3" maxlength="300" placeholder="Write a short bio"></textarea>
+        <div class="edit-modal-actions">
+            <button type="button" class="save-edit-btn" onclick="saveProfileDetails()">Save Changes</button>
+            <button type="button" class="cancel-edit-btn" onclick="closeEditProfileModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<div id="deleteAccountModal" class="edit-modal">
+    <div class="edit-modal-content delete-modal-content">
+        <h2>Delete Account Permanently?</h2>
+        <p>This permanently deletes your account, posts, likes, comments and saved posts. This cannot be undone.</p>
+        <label for="deleteAccountPassword">Confirm with your password</label>
+        <input id="deleteAccountPassword" type="password" autocomplete="current-password" placeholder="Your password">
+        <div class="edit-modal-actions">
+            <button type="button" class="confirm-delete-btn" onclick="confirmDeleteAccount()">Permanently Delete</button>
+            <button type="button" class="cancel-edit-btn" onclick="closeDeleteAccountModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<div id="editPostModal" class="edit-modal">
+    <div class="edit-modal-content">
+        <h2>Edit Post</h2>
+
+        <label for="editPostCaption">Caption</label>
+        <textarea
+            id="editPostCaption"
+            rows="4"
+            placeholder="What's on your mind?"
+        ></textarea>
+
+        <label for="editPostImage">Image URL</label>
+        <input
+            type="url"
+            id="editPostImage"
+            placeholder="Enter image URL"
+        >
+
+        <div class="edit-modal-actions">
+            <button onclick="saveProfilePostEdit()" class="save-edit-btn">
+                Save Changes
+            </button>
+
+            <button onclick="closeEditPostModal()" class="cancel-edit-btn">
+                Cancel
+            </button>
+        </div>
+    </div>
+</div>
+<div id="deletePostModal" class="edit-modal">
+    <div class="edit-modal-content delete-modal-content">
+        <h2>Delete Post?</h2>
+
+        <p>Are you sure you want to permanently delete this post?</p>
+
+        <div class="edit-modal-actions">
+            <button
+                onclick="confirmProfilePostDelete()"
+                class="confirm-delete-btn">
+                Yes, Delete
+            </button>
+
+            <button
+                onclick="closeDeletePostModal()"
+                class="cancel-edit-btn">
+                Cancel
+            </button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

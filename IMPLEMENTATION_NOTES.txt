@@ -1,0 +1,29 @@
+SOCIALPULSE - IMPLEMENTATION UPDATE
+
+Added in this source package:
+1. Saved posts persisted in MySQL through the saved_posts table.
+   - POST /api/posts/{postId}/save
+   - DELETE /api/posts/{postId}/save
+   - GET /api/users/me/saved-posts
+2. Edit Profile (username and bio) persisted through PUT /api/users/me.
+3. Delete Account through DELETE /api/users/me with password confirmation.
+   - Deletes the user's saved-post records, likes, comments, posts, and user record.
+4. Frontend Saved Posts menu uses the backend rather than localStorage.
+
+Database:
+- The project uses spring.jpa.hibernate.ddl-auto=update, so Hibernate should create
+  the saved_posts table and add the bio column when the app next starts.
+- Back up the social_pulse database before testing account deletion.
+
+Validation limitation:
+- JavaScript syntax checks passed for index.html's inline script and profile.js.
+- A Maven package build could not be completed in this environment because the
+  Maven wrapper attempted to download Maven 3.10.2 and the download failed.
+- Run `mvnw.cmd clean package` on the Windows development machine with internet
+  access, then launch with `mvnw.cmd spring-boot:run`.
+- These changes have not yet been integration-tested against the user's MySQL data.
+
+Important deployment warning:
+- application.properties currently contains local MySQL credentials and points to
+  localhost. Do not deploy this configuration publicly. Configure production DB
+  credentials as environment variables and enable CSRF protection before production.
