@@ -1051,16 +1051,25 @@ async function loadCurrentUser() {
       el.className = `status-msg ${isError ? 'error' : 'success'}`;
     }
 
-    function formatTime(isoString) {
-      if (!isoString) return '';
+  function formatTime(isoString) {
+    if (!isoString) return '';
 
-      const date = new Date(isoString);
+    const hasTimezone = /Z$|[+-]\d{2}:\d{2}$/.test(isoString);
+    const date = new Date(hasTimezone ? isoString : isoString + 'Z');
 
-      return Number.isNaN(date.getTime())
+    return Number.isNaN(date.getTime())
         ? ''
-        : date.toLocaleString();
-    }
-
+        : date.toLocaleString('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true
+        });
+}
     function escapeHtml(text) {
       const div = document.createElement('div');
       div.textContent = text ?? '';
